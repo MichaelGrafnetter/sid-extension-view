@@ -1,4 +1,4 @@
-name: CI Build
+name: Build
 on:
   push:
   pull_request:
@@ -8,6 +8,7 @@ permissions:
   checks: write
 jobs:
   build:
+    name: Build
     runs-on: windows-2025-vs2026
     timeout-minutes: 20
     env:

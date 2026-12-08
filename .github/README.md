@@ -26,7 +26,7 @@ and double-click it.
 ### Unattended installation
 
 ```cmd
-msiexec.exe /i "DSInternals-SidExtensionView-1.5.0-x64.msi" /qn /norestart
+msiexec.exe /i "DSInternals-SidExtensionView-<version>-x64.msi" /qn /norestart
 ```
 
 Use `/qb` for a progress bar, or add `INSTALLROOT="D:\Applications\DSInternals SID Extension View"`

@@ -1,24 +1,24 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <?if $(sys.BUILDARCH) = x86 ?>
-    <?define ProductCode = "{36854D3D-9031-4931-A317-D50B497E91C6}" ?>
+    <?define ProductCode = "{DB9EACA9-14AD-4752-AD0B-631F322D7A31}" ?>
     <?define UpgradeCode = "AE3EC194-4A92-450E-A496-D4B1AD1DAAF3" ?>
-    <?define ComponentCode = "51E9482F-2265-4380-A4E8-455515631852" ?>
+    <?define ComponentCode = "BA341639-54D0-4E1F-A867-7A7808B3ACCA" ?>
     <?define NameComponentCode = "107C3D98-3781-423E-BF74-9675478F3DE7" ?>
     <?define ProgramFiles = "ProgramFilesFolder" ?>
     <?define SystemFolder = "SystemFolder" ?>
     <?define Bitness = "always32" ?>
   <?elseif $(sys.BUILDARCH) = arm64 ?>
-    <?define ProductCode = "{41977779-39AC-4A4D-8875-FBA210FC611E}" ?>
+    <?define ProductCode = "{2EC51ECF-2F76-4754-8648-9D2FE044F752}" ?>
     <?define UpgradeCode = "D78C553F-2669-43D8-A0EC-B7A6B99E2AE4" ?>
-    <?define ComponentCode = "9EAB5001-1D91-481D-B2E9-35F187CCB94F" ?>
+    <?define ComponentCode = "D4076153-01E6-497D-8EA0-C88604420552" ?>
     <?define NameComponentCode = "20E5F26F-68D5-487F-82D1-E51F8F904D28" ?>
     <?define ProgramFiles = "ProgramFiles64Folder" ?>
     <?define SystemFolder = "System64Folder" ?>
     <?define Bitness = "always64" ?>
   <?else?>
-    <?define ProductCode = "{CD5FEAB6-BDA1-4ABD-9E9B-780B597C00E5}" ?>
+    <?define ProductCode = "{6C2EEDC7-9F43-4710-9343-24C5D6049BFD}" ?>
     <?define UpgradeCode = "B04C5746-4D33-4EAB-BC1C-5AF94574AF2C" ?>
-    <?define ComponentCode = "D49C4030-0ED3-40A9-94EF-A185ED6FD517" ?>
+    <?define ComponentCode = "39381B1C-9C0B-4783-9D78-493AF3EFF286" ?>
     <?define NameComponentCode = "CBB3D2F8-FF53-452E-86DF-FC8F3F754856" ?>
     <?define ProgramFiles = "ProgramFiles64Folder" ?>
     <?define SystemFolder = "System64Folder" ?>
@@ -52,25 +52,23 @@
     <MediaTemplate EmbedCab="yes" />
     <StandardDirectory Id="$(var.ProgramFiles)">
       <Directory Id="INSTALLROOT" Name="DSInternals SID Extension View">
-        <Directory Id="INSTALLFOLDER" Name="win-$(sys.BUILDARCH)">
-          <Component Id="Formatter" Guid="$(var.ComponentCode)" Bitness="$(var.Bitness)">
-            <File Id="FormatterDll" Source="$(var.FormatterPath)" KeyPath="yes" />
-            <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllFormatObject\1.3.6.1.4.1.311.25.2" Name="Dll" Type="string" Value="[#FormatterDll]" />
-            <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllFormatObject\1.3.6.1.4.1.311.25.2" Name="FuncName" Type="string" Value="FormatSidExtension" />
-            <RegistryValue Root="HKLM" Key="SOFTWARE\DSInternals\SID Extension View" Name="InstallRoot" Type="string" Value="[INSTALLROOT]" />
-          </Component>
-          <!-- Preserve pre-existing names. The marker carries ownership across major upgrades. -->
-          <Component Id="DisplayName" Guid="$(var.NameComponentCode)" Bitness="$(var.Bitness)" Condition="NOT EXISTINGOIDNAME OR OWNSOIDNAME">
-            <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptDllFindOIDInfo\1.3.6.1.4.1.311.25.2!6" Name="Name" Type="string" Value="Active Directory Security Identifier" KeyPath="yes" />
-            <RegistryValue Root="HKLM" Key="SOFTWARE\DSInternals\SID Extension View" Name="OwnsDisplayName" Type="integer" Value="1" />
-          </Component>
-          <!-- Use Windows' CERFile icon without redistributing a Windows resource.
-               The literal product code gives this registry-only component a unique
-               generated GUID for each major upgrade. -->
-          <Component Id="InstalledAppsIcon" Guid="*" Bitness="$(var.Bitness)">
-            <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$(var.ProductCode)" Name="DisplayIcon" Type="string" Value="[$(var.SystemFolder)]cryptui.dll,-3410" KeyPath="yes" />
-          </Component>
-        </Directory>
+        <Component Id="Formatter" Guid="$(var.ComponentCode)" Bitness="$(var.Bitness)">
+          <File Id="FormatterDll" Source="$(var.FormatterPath)" KeyPath="yes" />
+          <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllFormatObject\1.3.6.1.4.1.311.25.2" Name="Dll" Type="string" Value="[#FormatterDll]" />
+          <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllFormatObject\1.3.6.1.4.1.311.25.2" Name="FuncName" Type="string" Value="FormatSidExtension" />
+          <RegistryValue Root="HKLM" Key="SOFTWARE\DSInternals\SID Extension View" Name="InstallRoot" Type="string" Value="[INSTALLROOT]" />
+        </Component>
+        <!-- Preserve pre-existing names. The marker carries ownership across major upgrades. -->
+        <Component Id="DisplayName" Guid="$(var.NameComponentCode)" Bitness="$(var.Bitness)" Condition="NOT EXISTINGOIDNAME OR OWNSOIDNAME">
+          <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptDllFindOIDInfo\1.3.6.1.4.1.311.25.2!6" Name="Name" Type="string" Value="Active Directory Security Identifier" KeyPath="yes" />
+          <RegistryValue Root="HKLM" Key="SOFTWARE\DSInternals\SID Extension View" Name="OwnsDisplayName" Type="integer" Value="1" />
+        </Component>
+        <!-- Use Windows' CERFile icon without redistributing a Windows resource.
+             The literal product code gives this registry-only component a unique
+             generated GUID for each major upgrade. -->
+        <Component Id="InstalledAppsIcon" Guid="*" Bitness="$(var.Bitness)">
+          <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$(var.ProductCode)" Name="DisplayIcon" Type="string" Value="[$(var.SystemFolder)]cryptui.dll,-3410" KeyPath="yes" />
+        </Component>
       </Directory>
     </StandardDirectory>
     <Feature Id="Main" Title="SID Extension View" Level="1">

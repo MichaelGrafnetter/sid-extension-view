@@ -52,7 +52,7 @@ a disposable Windows machine:
 ```powershell
 Install-Module Pester -MinimumVersion 5.9.0 -Scope CurrentUser
 $test = New-PesterContainer -Path Src/DSInternals.SidExtensionView.Installer.Tests/Installer.Tests.ps1 -Data @{
-    MsiPath = (Resolve-Path 'Build/publish/DSInternals.SidExtensionView.Installer/debug/DSInternals-SidExtensionView-1.5.0-x64.msi').Path
+    MsiPath = (Resolve-Path 'Build/publish/DSInternals.SidExtensionView.Installer/debug/*-x64.msi').Path
     Architecture = 'x64'
 }
 Invoke-Pester -Container $test -CI
@@ -61,5 +61,5 @@ Invoke-Pester -Container $test -CI
 ## Releases
 
 Update `Version` in `Src/Directory.Build.props` and the three MSI product codes
-in `Package.wxs`, then run the manual **Release** workflow. Select
+in `Package.wxs`, then run the manual **Build and Release** workflow. Select
 `certificate_sign` to sign the DLLs and installers.

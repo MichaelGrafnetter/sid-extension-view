@@ -31,9 +31,9 @@ BeforeAll {
     $view = if ($Architecture -eq 'x86') { [Microsoft.Win32.RegistryView]::Registry32 } else { [Microsoft.Win32.RegistryView]::Registry64 }
     $script:registry = [Microsoft.Win32.RegistryKey]::OpenBaseKey([Microsoft.Win32.RegistryHive]::LocalMachine, $view)
     $programFiles = if ($Architecture -eq 'x86' -and ${env:ProgramFiles(x86)}) { ${env:ProgramFiles(x86)} } else { $env:ProgramFiles }
-    $script:dll = "$programFiles\DSInternals SID Extension View\win-$Architecture\DSInternals.SidExtensionView.dll"
+    $script:dll = "$programFiles\DSInternals SID Extension View\DSInternals.SidExtensionView.dll"
     $script:customRoot = Join-Path $TestDrive 'Custom installation root'
-    $script:customDll = Join-Path $script:customRoot "win-$Architecture\DSInternals.SidExtensionView.dll"
+    $script:customDll = Join-Path $script:customRoot 'DSInternals.SidExtensionView.dll'
     # Friendly-name lookup uses EncodingType 0; !6 selects the extension/attribute OID group.
     $script:unrelatedName = 'SOFTWARE\Microsoft\Cryptography\OID\EncodingType 0\CryptDllFindOIDInfo\1.3.6.1.4.1.311.25.2!6'
     $script:ownershipPath = 'SOFTWARE\DSInternals\SID Extension View'
