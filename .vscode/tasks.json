@@ -1,0 +1,81 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open sample certificate",
+      "type": "process",
+      "command": "${env:WINDIR}\\System32\\rundll32.exe",
+      "args": [
+        "cryptext.dll,CryptExtOpenCER",
+        "${workspaceFolder}\\Src\\DSInternals.SidExtensionView.Tests\\sample.cer"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "command": "dotnet",
+      "problemMatcher": "$msCompile",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "type": "process",
+      "args": [
+        "build",
+        "Src/DSInternals.SidExtensionView",
+        "--configuration",
+        "Release"
+      ],
+      "label": "Build managed DLL"
+    },
+    {
+      "command": "dotnet",
+      "problemMatcher": "$msCompile",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "type": "process",
+      "args": [
+        "publish"
+      ],
+      "label": "Publish x64 native DLL"
+    },
+    {
+      "args": [
+        "build",
+        "--configuration",
+        "Release"
+      ],
+      "problemMatcher": "$msCompile",
+      "type": "process",
+      "command": "dotnet",
+      "dependsOn": "Publish x64 native DLL",
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "label": "Build x64 MSI",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "command": "dotnet",
+      "problemMatcher": "$msCompile",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "type": "process",
+      "args": [
+        "test"
+      ],
+      "label": "Run unit tests"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="Src/DSInternals.SidExtensionView/DSInternals.SidExtensionView.csproj" DefaultStartup="true" />
+  <Project Path="Src/DSInternals.SidExtensionView.Tests/DSInternals.SidExtensionView.Tests.csproj" />
+  <Project Path="Src/DSInternals.SidExtensionView.Installer/DSInternals.SidExtensionView.Installer.wixproj">
+    <!-- Finish the managed build before the installer starts Native AOT publishing. -->
+    <BuildDependency Project="Src/DSInternals.SidExtensionView/DSInternals.SidExtensionView.csproj" />
+    <!-- Include WiX in the default Any CPU solution build; InstallerPlatform selects the MSI architecture. -->
+    <Build />
+  </Project>
+  <Folder Name="/Installer tests/">
+    <File Path="Src/DSInternals.SidExtensionView.Installer.Tests/Installer.Tests.ps1" />
+  </Folder>
+</Solution>

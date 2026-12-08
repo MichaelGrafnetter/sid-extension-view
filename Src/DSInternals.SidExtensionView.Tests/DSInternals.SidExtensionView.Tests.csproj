@@ -1,0 +1,12 @@
+<Project Sdk="MSTest.Sdk">
+  <PropertyGroup>
+    <!-- Exercise the native callback's pointers, buffer sizes, and invalid inputs directly. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Keep the certificate fixture beside the test assembly when tests are built or copied. -->
+    <None Update="sample.cer" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Exercise the same decoder and callback implementation that Native AOT publishes. -->
+    <ProjectReference Include="../DSInternals.SidExtensionView/DSInternals.SidExtensionView.csproj" />
+  </ItemGroup>
+</Project>

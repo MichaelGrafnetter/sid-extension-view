@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open sample certificate",
+      "type": "PowerShell",
+      "request": "launch",
+      "script": "& \"$env:WINDIR/System32/rundll32.exe\" 'cryptext.dll,CryptExtOpenCER' './Src/DSInternals.SidExtensionView.Tests/sample.cer'",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

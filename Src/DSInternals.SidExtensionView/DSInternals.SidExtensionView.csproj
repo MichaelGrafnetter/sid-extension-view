@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The Crypt32 callback and generated Win32 declarations use native pointers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- This is the only project that produces a publishable native DLL. -->
+    <IsPublishable>true</IsPublishable>
+    <!-- Root-level publish defaults to x64; an explicit runtime selects another architecture. -->
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <!-- Include all supported Windows architectures in the restore graph and lock file. -->
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <!-- Compile managed code ahead of time so Crypt32 can load the DLL natively. -->
+    <PublishAot>true</PublishAot>
+    <!-- Emit a shared library with the exported formatter callback, rather than an executable. -->
+    <NativeLib>Shared</NativeLib>
+    <!-- Disable built-in runtime marshalling for this assembly; use native types and generated stubs. -->
+    <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
+    <!-- Generate Win32 declarations before compilation so LibraryImport can generate their marshalling. -->
+    <CsWin32RunAsBuildTask>true</CsWin32RunAsBuildTask>
+    <!-- SID syntax and formatter text are culture-independent, so culture data is unnecessary. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Favor execution speed when the Native AOT compiler chooses between speed and size. -->
+    <OptimizationPreference>Speed</OptimizationPreference>
+    <!-- The callback reports Win32 errors; managed stack-trace metadata is not exposed to its caller. -->
+    <StackTraceSupport>false</StackTraceSupport>
+    <!-- Use framework resource identifiers instead of retaining localized exception-message text. -->
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <!-- This formatter emits no EventSource telemetry, so omit that instrumentation support. -->
+    <EventSourceSupport>false</EventSourceSupport>
+    <!-- Omit optional managed-debugger helpers; native PDBs can still be produced. -->
+    <DebuggerSupport>false</DebuggerSupport>
+    <!-- Avoid larger specialized LINQ implementations that this small formatter does not need. -->
+    <UseSizeOptimizedLinq>true</UseSizeOptimizedLinq>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Test the managed callback core directly without making its internals public. -->
+    <InternalsVisibleTo Include="DSInternals.SidExtensionView.Tests" />
+    <!-- CsWin32 is a build-time generator, not a dependency to expose to consumers. -->
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

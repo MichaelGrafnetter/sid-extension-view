@@ -1,0 +1,67 @@
+name: CI Build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+  issues: read
+  checks: write
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 20
+    env:
+      INSTALLER_ARCHITECTURE: x64
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up .NET SDK and NuGet cache
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: Src/**/packages.lock.json
+      - name: Build and run unit tests
+        shell: pwsh
+        run: dotnet test --configuration Release --report-trx
+      - name: Publish native DLL
+        shell: pwsh
+        run: dotnet publish Src/DSInternals.SidExtensionView --runtime "win-$env:INSTALLER_ARCHITECTURE"
+      - name: Build installer
+        shell: pwsh
+        run: dotnet build --configuration Release "--property:InstallerPlatform=$env:INSTALLER_ARCHITECTURE"
+      - name: Test installer lifecycle
+        shell: pwsh
+        run: |
+          Import-Module Pester -MinimumVersion 5.9.0
+          $container = New-PesterContainer -Path Src/DSInternals.SidExtensionView.Installer.Tests/Installer.Tests.ps1 -Data @{ MsiPath = (Resolve-Path "Build/publish/DSInternals.SidExtensionView.Installer/release/*-$env:INSTALLER_ARCHITECTURE.msi").Path; Architecture = $env:INSTALLER_ARCHITECTURE }
+          $configuration = New-PesterConfiguration
+          $configuration.Run.Container = @($container)
+          $configuration.Run.Exit = $true
+          $configuration.Output.Verbosity = 'Detailed'
+          $configuration.TestResult.Enabled = $true
+          $configuration.TestResult.OutputFormat = 'NUnitXml'
+          $configuration.TestResult.OutputPath = "TestResults/pester-$env:INSTALLER_ARCHITECTURE.xml"
+          Invoke-Pester -Configuration $configuration
+      - name: Publish test results
+        if: ${{ !cancelled() }}
+        uses: EnricoMi/publish-unit-test-result-action/windows@v2
+        with:
+          comment_mode: 'off'
+          check_run: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          files: |
+            TestResults/**/*.trx
+            TestResults/**/*.xml
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: TestResults
+          path: TestResults/**
+          if-no-files-found: error
+      - name: Upload installers
+        uses: actions/upload-artifact@v7
+        with:
+          name: SidExtensionView
+          path: Build/publish/DSInternals.SidExtensionView.Installer/release/*.msi
+          if-no-files-found: error

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
+# Installs the SDK, editor, and native build tools for this repository.
+# From the repository root, run: winget configure .\.config\configuration.winget
+properties:
+  resources:
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: visualStudioCode
+      directives:
+        description: Install Visual Studio Code
+      settings:
+        id: Microsoft.VisualStudioCode
+        source: winget
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: dotnetSdk
+      directives:
+        description: Install the .NET 10 SDK
+        securityContext: elevated
+      settings:
+        id: Microsoft.DotNet.SDK.10
+        source: winget
+        version: 10.0.404
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: visualStudio
+      directives:
+        description: Install Visual Studio 2026 Build Tools
+        securityContext: elevated
+      settings:
+        id: Microsoft.VisualStudio.BuildTools
+        source: winget
+    - resource: Microsoft.VisualStudio.DSC/VSComponents
+      dependsOn:
+        - visualStudio
+      directives:
+        description: Install C++ and Windows SDK tools for x86, x64, and ARM64
+        securityContext: elevated
+      settings:
+        productId: Microsoft.VisualStudio.Product.BuildTools
+        channelId: VisualStudio.18.Stable
+        vsConfigFile: '${WinGetConfigRoot}\..\.vsconfig'
+        includeRecommended: true
+  configurationVersion: 0.2.0

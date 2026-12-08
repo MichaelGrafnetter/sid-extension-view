@@ -1,0 +1,77 @@
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="en-US">
+  <!-- Override WiX dialog text without changing the registered product name. -->
+    <String Id="AdvancedWelcomeEulaDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="AdvancedWelcomeEulaDlgTitle" Value="{\WixUI_Font_Title}Please read the [UI_PRODUCT_NAME] License Agreement" />
+    <String Id="BrowseDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="CancelDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="CancelDlgText" Value="Are you sure you want to cancel [UI_PRODUCT_NAME] installation?" />
+    <String Id="CustomizeDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="DiskCostDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="ErrorDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="ExitDialog_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}Completed the [UI_PRODUCT_NAME] Setup Wizard" />
+    <String Id="FatalError_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="FatalErrorTitle" Value="{\WixUI_Font_Bigger}[UI_PRODUCT_NAME] Setup Wizard ended prematurely" />
+    <String Id="FatalErrorDescription1" Value="[UI_PRODUCT_NAME] Setup Wizard ended prematurely because of an error. Your system has not been modified. To install this program at a later time, run Setup Wizard again." />
+    <String Id="FeaturesDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="FilesInUse_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="InstallDirDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="InstallDirDlgFolderLabel" Value="Install [UI_PRODUCT_NAME] to:" />
+    <String Id="InstallScopeDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="InstallScopeDlgPerUserDescription" Value="[UI_PRODUCT_NAME] will be installed in a per-user folder and be available just for your user account. You do not need local Administrator privileges." />
+    <String Id="InstallScopeDlgNoPerUserDescription" Value="[UI_PRODUCT_NAME] does not support per-user installation." />
+    <String Id="InstallScopeDlgPerMachineDescription" Value="[UI_PRODUCT_NAME] will be installed in a per-machine folder by default and be available for all users. You can change the default installation folder. You must have local Administrator privileges." />
+    <String Id="InvalidDirDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="LicenseAgreementDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="MaintenanceTypeDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="MaintenanceTypeDlgChangeDisabledText" Value="[UI_PRODUCT_NAME] has no independently selectable features." />
+    <String Id="MaintenanceTypeDlgRemoveText" Value="Removes [UI_PRODUCT_NAME] from your computer." />
+    <String Id="MaintenanceTypeDlgRemoveDisabledText" Value="[UI_PRODUCT_NAME] cannot be removed." />
+    <String Id="MaintenanceTypeDlgRepairDisabledText" Value="[UI_PRODUCT_NAME] cannot be repaired." />
+    <String Id="MaintenanceWelcomeDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="MaintenanceWelcomeDlgDescription" Value="The Setup Wizard allows you to change the way [UI_PRODUCT_NAME] features are installed on your computer or to remove it from your computer. Click Next to continue or Cancel to exit the Setup Wizard." />
+    <String Id="MaintenanceWelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Welcome to the [UI_PRODUCT_NAME] Setup Wizard" />
+    <String Id="MsiRMFilesInUse_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="OutOfDiskDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="OutOfRbDiskDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="PrepareDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="PrepareDlgTitle" Value="{\WixUI_Font_Bigger}Welcome to the [UI_PRODUCT_NAME] Setup Wizard" />
+    <String Id="ProgressDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="ProgressDlgTextInstalling" Value="Please wait while the Setup Wizard installs [UI_PRODUCT_NAME]." />
+    <String Id="ProgressDlgTitleInstalling" Value="{\WixUI_Font_Title}Installing [UI_PRODUCT_NAME]" />
+    <String Id="ProgressDlgTextChanging" Value="Please wait while the Setup Wizard changes [UI_PRODUCT_NAME]." />
+    <String Id="ProgressDlgTitleChanging" Value="{\WixUI_Font_Title}Changing [UI_PRODUCT_NAME]" />
+    <String Id="ProgressDlgTextRepairing" Value="Please wait while the Setup Wizard repairs [UI_PRODUCT_NAME]." />
+    <String Id="ProgressDlgTitleRepairing" Value="{\WixUI_Font_Title}Repairing [UI_PRODUCT_NAME]" />
+    <String Id="ProgressDlgTextRemoving" Value="Please wait while the Setup Wizard removes [UI_PRODUCT_NAME]." />
+    <String Id="ProgressDlgTitleRemoving" Value="{\WixUI_Font_Title}Removing [UI_PRODUCT_NAME]" />
+    <String Id="ProgressDlgTextUpdating" Value="Please wait while the Setup Wizard updates [UI_PRODUCT_NAME]." />
+    <String Id="ProgressDlgTitleUpdating" Value="{\WixUI_Font_Title}Updating [UI_PRODUCT_NAME]" />
+    <String Id="ResumeDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="ResumeDlgDescription" Value="The Setup Wizard will complete the installation of [UI_PRODUCT_NAME] on your computer. Click Install to continue or Cancel to exit the Setup Wizard." />
+    <String Id="ResumeDlgTitle" Value="{\WixUI_Font_Bigger}Resuming the [UI_PRODUCT_NAME] Setup Wizard" />
+    <String Id="SetupTypeDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="UserExit_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="UserExitTitle" Value="{\WixUI_Font_Bigger}[UI_PRODUCT_NAME] Setup Wizard was interrupted" />
+    <String Id="UserExitDescription1" Value="[UI_PRODUCT_NAME] setup was interrupted. Your system has not been modified. To install this program at a later time, please run the installation again." />
+    <String Id="VerifyReadyDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="VerifyReadyDlgInstallTitle" Value="{\WixUI_Font_Title}Ready to install [UI_PRODUCT_NAME]" />
+    <String Id="VerifyReadyDlgChangeTitle" Value="{\WixUI_Font_Title}Ready to change [UI_PRODUCT_NAME]" />
+    <String Id="VerifyReadyDlgRepairText" Value="Click Repair to repair the installation of [UI_PRODUCT_NAME]. Click Back to review or change any of your installation settings. Click Cancel to exit the wizard." />
+    <String Id="VerifyReadyDlgRepairTitle" Value="{\WixUI_Font_Title}Ready to repair [UI_PRODUCT_NAME]" />
+    <String Id="VerifyReadyDlgRemoveText" Value="Click Remove to remove [UI_PRODUCT_NAME] from your computer. Click Back to review or change any of your installation settings. Click Cancel to exit the wizard." />
+    <String Id="VerifyReadyDlgRemoveTitle" Value="{\WixUI_Font_Title}Ready to remove [UI_PRODUCT_NAME]" />
+    <String Id="VerifyReadyDlgUpdateText" Value="Click Update to update [UI_PRODUCT_NAME] from your computer. Click Back to review or change any of your installation settings. Click Cancel to exit the wizard." />
+    <String Id="VerifyReadyDlgUpdateTitle" Value="{\WixUI_Font_Title}Ready to update [UI_PRODUCT_NAME]" />
+    <String Id="WaitForCostingDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="WelcomeDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="WelcomeDlgDescription" Value="The Setup Wizard will install [UI_PRODUCT_NAME] on your computer. Click Next to continue or Cancel to exit the Setup Wizard." />
+    <String Id="WelcomeUpdateDlgDescriptionUpdate" Value="The Setup Wizard will update [UI_PRODUCT_NAME] on your computer. Click Next to continue or Cancel to exit the Setup Wizard." />
+    <String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Welcome to the [UI_PRODUCT_NAME] Setup Wizard" />
+    <String Id="WelcomeEulaDlg_Title" Value="[UI_PRODUCT_NAME] Setup" />
+    <String Id="WelcomeEulaDlgTitle" Value="{\WixUI_Font_Title}Please read the [UI_PRODUCT_NAME] License Agreement" />
+    <String Id="Error9" Value="[UI_PRODUCT_NAME]" />
+    <String Id="Error20" Value="Please wait while Windows configures [UI_PRODUCT_NAME]" />
+    <String Id="Error32" Value="{[UI_PRODUCT_NAME] }Setup completed successfully." />
+    <String Id="Error33" Value="{[UI_PRODUCT_NAME] }Setup failed." />
+</WixLocalization>

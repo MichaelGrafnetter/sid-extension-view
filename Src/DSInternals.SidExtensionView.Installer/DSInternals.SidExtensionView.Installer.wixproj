@@ -1,0 +1,34 @@
+<Project Sdk="WixToolset.Sdk">
+  <PropertyGroup>
+    <!-- Keep separate WiX debug output instead of the reproducibility package's embedded-symbol default. -->
+    <DebugType>full</DebugType>
+    <!-- Accept the WiX 7 EULA for this individually maintained open-source project.
+         The maintainer has confirmed that no maintenance fee is due under the OSMF terms. -->
+    <AcceptEula>wix7</AcceptEula>
+    <!-- Match the library's x64 default; CI overrides this for the other MSI architectures. -->
+    <InstallerPlatform Condition="'$(InstallerPlatform)' == ''">x64</InstallerPlatform>
+    <!-- Make downloaded installers identifiable by product version and architecture. -->
+    <OutputName>DSInternals-SidExtensionView-$(Version)-$(InstallerPlatform)</OutputName>
+    <!-- Use the supplied English strings for the standard installer dialogs. -->
+    <Cultures>neutral,en-US</Cultures>
+    <!-- Match the SDK's publish layout; filenames already distinguish installer architectures. -->
+    <OutputPath>$(ArtifactsPath)/publish/$(MSBuildProjectName)/$(Configuration.ToLowerInvariant())/</OutputPath>
+    <!-- Prevent architecture/configuration builds from sharing WiX intermediate files. -->
+    <IntermediateOutputPath>$(BaseIntermediateOutputPath)$(InstallerPlatform)/$(Configuration)/</IntermediateOutputPath>
+    <!-- Pass shared product metadata and the DLL in the SDK's default publish layout to WiX authoring. -->
+    <DefineConstants>ProductVersion=$(Version);RepositoryUrl=$(RepositoryUrl);FormatterPath=$(ArtifactsPath)/publish/DSInternals.SidExtensionView/$(Configuration.ToLowerInvariant())_win-$(InstallerPlatform)/DSInternals.SidExtensionView.dll</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Supply WiX's standard installation-directory wizard instead of custom dialogs. -->
+    <PackageReference Include="WixToolset.UI.wixext" />
+  </ItemGroup>
+  <!-- Prepare the matching Native AOT DLL automatically for local Debug builds.
+       Release packaging requires an explicit publish step so signed DLLs stay untouched. -->
+  <Target Name="PublishFormatter" BeforeTargets="CoreCompile"
+          Condition="'$(Configuration)' != 'Release'">
+    <MSBuild Projects="../DSInternals.SidExtensionView/DSInternals.SidExtensionView.csproj"
+             Targets="Restore;Publish"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=win-$(InstallerPlatform);SelfContained=true"
+             RemoveProperties="Platform;InstallerPlatform" />
+  </Target>
+</Project>
