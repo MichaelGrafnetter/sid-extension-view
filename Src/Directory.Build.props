@@ -61,12 +61,14 @@
     <UseArtifactsOutput>true</UseArtifactsOutput>
   </PropertyGroup>
   <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <!-- Use the Source Link release that supports SHA-256 Git commits, overriding the SDK's older tasks. -->
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="all" />
     <!-- Enforce source documentation at build time without adding a runtime dependency. -->
     <PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" />
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)stylecop.json" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Detect CI and apply repository build metadata; Source Link itself is supplied by the .NET SDK. -->
+    <!-- Detect CI and apply reproducible repository build metadata. -->
     <PackageReference Include="DotNet.ReproducibleBuilds" PrivateAssets="all" />
   </ItemGroup>
 </Project>
