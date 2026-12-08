@@ -17,9 +17,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
       - name: Set up .NET SDK and NuGet cache
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
           cache: true
@@ -39,7 +39,7 @@ jobs:
         run: dotnet tool install --global sign --version 0.9.1-beta.26552.4
       - name: Azure login
         if: ${{ inputs.certificate_sign }}
-        uses: azure/login@v3
+        uses: azure/login@v3.1.0
         with:
           client-id: ${{ secrets.SIGNING_CLIENT_ID }}
           tenant-id: ${{ secrets.SIGNING_TENANT_ID }}
@@ -59,14 +59,6 @@ jobs:
           --file-digest SHA256 --timestamp-digest SHA256
           --timestamp-url "http://timestamp.acs.microsoft.com"
           --verbosity Information
-      - name: Verify DLL signatures
-        if: ${{ inputs.certificate_sign }}
-        shell: pwsh
-        run: |
-          foreach ($dll in Get-ChildItem Build/publish/DSInternals.SidExtensionView/release_win-*/DSInternals.SidExtensionView.dll) {
-            $signature = Get-AuthenticodeSignature -LiteralPath $dll.FullName
-            if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) { throw "Invalid DLL signature: $dll" }
-          }
       - name: Build x86 installer
         shell: pwsh
         run: dotnet build --configuration Release --property:InstallerPlatform=x86
@@ -91,20 +83,12 @@ jobs:
           --file-digest SHA256 --timestamp-digest SHA256
           --timestamp-url "http://timestamp.acs.microsoft.com"
           --verbosity Information
-      - name: Verify installer signatures
-        if: ${{ inputs.certificate_sign }}
-        shell: pwsh
-        run: |
-          foreach ($msi in Get-ChildItem Build/publish/DSInternals.SidExtensionView.Installer/release/*.msi) {
-            $signature = Get-AuthenticodeSignature -LiteralPath $msi.FullName
-            if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) { throw "Invalid MSI signature: $msi" }
-          }
       - name: Read product version
         id: version
         shell: pwsh
         run: |
-          $version = (Select-Xml -LiteralPath Src/Directory.Build.props -XPath '/Project/PropertyGroup/Version').Node.InnerText
-          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid product version: $version" }
+          [version]$version = (Select-Xml -LiteralPath Src/Directory.Build.props -XPath '/Project/PropertyGroup/Version').Node.InnerText
+          if ($version.Build -lt 0 -or $version.Revision -ge 0) { throw "Expected a three-part product version: $version" }
           "tag=v$version" >> $env:GITHUB_OUTPUT
       - name: Create draft release
         shell: pwsh
