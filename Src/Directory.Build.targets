@@ -1,7 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <!-- Read the package's CI flag after NuGet props are imported. The environment fallback
-         also protects the first restore, before those generated imports exist. -->
-    <RestoreLockedMode Condition="'$(ContinuousIntegrationBuild)' == 'true' or '$(CI)' == 'true' or '$(GITHUB_ACTIONS)' == 'true'">true</RestoreLockedMode>
-  </PropertyGroup>
-</Project>

@@ -19,7 +19,7 @@
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <!-- Disable publish by default; DSInternals.SidExtensionView overrides this to publish its native DLL. -->
     <IsPublishable>false</IsPublishable>
-    <!-- Record the full dependency graph and package hashes so developers and CI restore the same packages. -->
+    <!-- Reuse the locked dependency graph when possible, while allowing SDK servicing updates to refresh implicit packages. -->
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <!-- Use the normal NuGet cache, which is also the cache restored by CI. -->
     <DisableImplicitNuGetFallbackFolder>true</DisableImplicitNuGetFallbackFolder>
