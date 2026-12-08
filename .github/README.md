@@ -1,10 +1,10 @@
 # DSInternals SID Extension View
 
-[![Build](https://github.com/MichaelGrafnetter/sid-extension-view/actions/workflows/autobuild.yml/badge.svg)](https://github.com/MichaelGrafnetter/sid-extension-view/actions/workflows/autobuild.yml)
-[![Release](https://img.shields.io/github/v/release/MichaelGrafnetter/sid-extension-view)](https://github.com/MichaelGrafnetter/sid-extension-view/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/MichaelGrafnetter/sid-extension-view/total)](https://github.com/MichaelGrafnetter/sid-extension-view/releases)
+[![Architecture](https://img.shields.io/badge/Architecture-x86%20%7C%20x64%20%7C%20ARM64-0071c5.svg?logo=cplusplus)](#installation)
+[![Downloads](https://img.shields.io/github/downloads/MichaelGrafnetter/sid-extension-view/total.svg?label=Downloads&logo=github)](https://github.com/MichaelGrafnetter/sid-extension-view/releases)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE.md)
-[![Architecture](https://img.shields.io/badge/Architecture-x86%20%7C%20x64%20%7C%20ARM64-blue)](#installation)
+[![.NET SDK 10](https://img.shields.io/badge/SDK-10.0-007FFF.svg?logo=.net)](CONTRIBUTING.md)
+[![Build](https://github.com/MichaelGrafnetter/sid-extension-view/actions/workflows/autobuild.yml/badge.svg)](https://github.com/MichaelGrafnetter/sid-extension-view/actions/workflows/autobuild.yml)
 
 Windows certificates can contain an Active Directory security identifier (SID),
 but the certificate viewer normally shows the extension's OID and encoded bytes.
