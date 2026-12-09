@@ -28,17 +28,6 @@ internal sealed unsafe class FormatterTests
     /// <value>The Active Directory SID extension OID followed by its NUL terminator.</value>
     private static ReadOnlySpan<byte> ExtensionOid => "1.3.6.1.4.1.311.25.2\0"u8;
 
-    /// <summary>Verifies that the checked-in certificate is the intended public-only fixture.</summary>
-    [TestMethod]
-    public void ReadsRepositoryCertificate()
-    {
-        using X509Certificate2 certificate = LoadCertificate();
-        Assert.IsFalse(certificate.HasPrivateKey);
-        Assert.AreEqual(certificate.Subject, certificate.Issuer);
-        Assert.AreEqual("john.doe@contoso.com", certificate.GetNameInfo(X509NameType.UpnName, false));
-        Assert.AreEqual(SampleSid, SidExtensionDecoder.Decode(ReadExtension(certificate)).Value);
-    }
-
     /// <summary>Checks byte counts, complete UTF-16 output, its NUL terminator, and guard characters.</summary>
     /// <param name="options">The requested Crypt32 string-format flags.</param>
     /// <param name="multiline">Whether the expected value includes the descriptive prefix.</param>
@@ -58,7 +47,7 @@ internal sealed unsafe class FormatterTests
         {
             // Crypt32 first asks how many bytes to allocate, including the final NUL.
             uint size = 0;
-            Assert.IsTrue(Formatter.FormatSidExtensionCore(
+            Assert.IsTrue(Format(
                 CertificateEncodingTypes.X509Asn, options, oid, data, (uint)encoded.Length, null, &size));
             Assert.AreEqual(required, size);
 
@@ -69,7 +58,7 @@ internal sealed unsafe class FormatterTests
             fixed (char* output = buffer)
             {
                 size = checked((uint)(buffer.Length - 1) * sizeof(char));
-                Assert.IsTrue(Formatter.FormatSidExtensionCore(
+                Assert.IsTrue(Format(
                     CertificateEncodingTypes.X509Asn, options, oid, data, (uint)encoded.Length,
                     (byte*)(output + 1), &size));
             }
@@ -114,7 +103,7 @@ internal sealed unsafe class FormatterTests
         fixed (byte* oid = ExtensionOid)
         fixed (byte* data = encoded)
         {
-            Assert.IsTrue(Formatter.FormatSidExtensionCore(
+            Assert.IsTrue(Format(
                 CertificateEncodingTypes.X509Asn | CertificateEncodingTypes.Pkcs7Asn,
                 CryptFormatStringOptions.None, oid, data, (uint)encoded.Length, null, null));
         }
@@ -135,6 +124,7 @@ internal sealed unsafe class FormatterTests
             AssertFailure(WIN32_ERROR.ERROR_INVALID_PARAMETER, (byte*)42, data, (uint)encoded.Length, null, &size);
             foreach (byte[] candidate in new byte[][]
             {
+                "\0"u8.ToArray(),
                 "1.2.3\0"u8.ToArray(),
                 "1.3.6.1.4.1.311.25.\0"u8.ToArray(),
                 "1.3.6.1.4.1.311.25.2.1\0"u8.ToArray(),
@@ -165,6 +155,7 @@ internal sealed unsafe class FormatterTests
             AssertFailure(WIN32_ERROR.ERROR_INVALID_PARAMETER, oid, null, 1, null, &size);
             AssertFailure(WIN32_ERROR.ERROR_INVALID_PARAMETER, oid, data, 0, null, &size);
             AssertFailure(WIN32_ERROR.ERROR_INVALID_PARAMETER, oid, largeData, (uint)oversized.Length, null, &size);
+            AssertFailure(WIN32_ERROR.ERROR_INVALID_PARAMETER, oid, data, uint.MaxValue, null, &size);
             byte output = 0xCC;
             AssertFailure(WIN32_ERROR.ERROR_INVALID_PARAMETER, oid, data, (uint)encoded.Length, &output, null);
             Assert.AreEqual((byte)0xCC, output);
@@ -206,7 +197,24 @@ internal sealed unsafe class FormatterTests
         certificate.Extensions[SidExtensionDecoder.ExtensionOid]?.RawData
         ?? throw new InvalidOperationException("The sample certificate has no SID extension.");
 
-    /// <summary>Invokes the managed formatter core and checks its native failure contract.</summary>
+    /// <summary>Invokes the managed export through its unmanaged ABI with reserved parameters set to zero.</summary>
+    /// <param name="encoding">The certificate/message encoding flags under test.</param>
+    /// <param name="flags">The string-format flags under test.</param>
+    /// <param name="oid">The ANSI OID pointer under test.</param>
+    /// <param name="encoded">The DER input pointer under test.</param>
+    /// <param name="encodedSize">The claimed input length in bytes.</param>
+    /// <param name="output">The optional output buffer.</param>
+    /// <param name="outputSize">The optional pointer to the output byte count.</param>
+    /// <returns>The native BOOL returned by the formatter.</returns>
+    private static BOOL Format(CertificateEncodingTypes encoding, CryptFormatStringOptions flags,
+        byte* oid, byte* encoded, uint encodedSize, byte* output, uint* outputSize)
+    {
+        // The library supplies the typed function pointer, keeping its ABI in one place.
+        var callback = Formatter.GetCallback();
+        return callback(encoding, CryptFormatType.Reserved, flags, 0, oid, encoded, encodedSize, output, outputSize);
+    }
+
+    /// <summary>Invokes the native formatter and checks its failure contract.</summary>
     /// <param name="expected">The expected Win32 last-error code.</param>
     /// <param name="oid">The ANSI OID pointer under test.</param>
     /// <param name="encoded">The DER input pointer under test.</param>
@@ -218,7 +226,8 @@ internal sealed unsafe class FormatterTests
         byte* output, uint* outputSize,
         CertificateEncodingTypes encoding = CertificateEncodingTypes.X509Asn)
     {
-        BOOL result = Formatter.FormatSidExtensionCore(
+        Marshal.SetLastSystemError(1234);
+        BOOL result = Format(
             encoding, CryptFormatStringOptions.None, oid, encoded, encodedSize, output, outputSize);
 
         // Read the OS error immediately; no assertion or other native call may

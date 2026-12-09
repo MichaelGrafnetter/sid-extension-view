@@ -33,13 +33,14 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: dotnet build --configuration Release "--property:InstallerPlatform=$env:INSTALLER_ARCHITECTURE"
-      - name: Test installer lifecycle
+      - name: Test native DLL and installer lifecycle
         shell: pwsh
         run: |
           Import-Module Pester -MinimumVersion 5.9.0
-          $container = New-PesterContainer -Path Src/DSInternals.SidExtensionView.Installer.Tests/Installer.Tests.ps1 -Data @{ MsiPath = (Resolve-Path "Build/publish/DSInternals.SidExtensionView.Installer/release/*-$env:INSTALLER_ARCHITECTURE.msi").Path; Architecture = $env:INSTALLER_ARCHITECTURE }
+          $native = New-PesterContainer -Path Src/DSInternals.SidExtensionView.Native.Tests/Native.Tests.ps1 -Data @{ LibraryPath = (Resolve-Path "Build/publish/DSInternals.SidExtensionView/release_win-$env:INSTALLER_ARCHITECTURE/DSInternals.SidExtensionView.dll").Path }
+          $installer = New-PesterContainer -Path Src/DSInternals.SidExtensionView.Installer.Tests/Installer.Tests.ps1 -Data @{ MsiPath = (Resolve-Path "Build/publish/DSInternals.SidExtensionView.Installer/release/*-$env:INSTALLER_ARCHITECTURE.msi").Path; Architecture = $env:INSTALLER_ARCHITECTURE }
           $configuration = New-PesterConfiguration
-          $configuration.Run.Container = @($container)
+          $configuration.Run.Container = @($native, $installer)
           $configuration.Run.Exit = $true
           $configuration.Output.Verbosity = 'Detailed'
           $configuration.TestResult.Enabled = $true

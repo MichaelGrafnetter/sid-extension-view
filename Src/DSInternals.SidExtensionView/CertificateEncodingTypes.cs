@@ -3,6 +3,7 @@
 
 namespace DSInternals.SidExtensionView;
 
+using Windows.Win32;
 using Windows.Win32.Security.Cryptography;
 
 /// <summary>Certificate and message encodings accepted by Crypt32.</summary>
@@ -18,4 +19,7 @@ internal enum CertificateEncodingTypes : uint
 
     /// <summary>ASN.1-encoded PKCS #7 data, as defined by PKCS_7_ASN_ENCODING.</summary>
     Pkcs7Asn = (uint)CERT_QUERY_ENCODING_TYPE.PKCS_7_ASN_ENCODING,
+
+    /// <summary>Selects the certificate-encoding bits, excluding message-encoding flags.</summary>
+    CertificateEncodingMask = PInvoke.CERT_ENCODING_TYPE_MASK,
 }

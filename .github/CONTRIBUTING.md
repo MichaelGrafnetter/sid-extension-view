@@ -14,6 +14,12 @@ winget install --id Microsoft.VisualStudioCode
 winget install --id Microsoft.VisualStudio.BuildTools --override "--passive --wait --config `"$PWD\.vsconfig`" --includeRecommended"
 ```
 
+Install Pester for all users from an elevated PowerShell session:
+
+```powershell
+Install-Module Pester -MinimumVersion 5.9.0 -Scope AllUsers
+```
+
 Alternatively, install everything with one command:
 
 ```powershell
@@ -39,18 +45,29 @@ Open [sample.cer](../Src/DSInternals.SidExtensionView.Tests/sample.cer) to view 
 certificate containing the SID extension. In VS Code, select **Open sample
 certificate** from Run and Debug or Tasks: Run Task.
 
-MSTest covers valid and malformed SID encodings, the sample certificate, and the
-formatter's Win32 errors, output buffers, and formatting options:
+MSTest covers SID decoding, formatting, and the callback's output buffers and
+Win32 errors. It calls the managed export directly, so publishing is unnecessary:
 
 ```powershell
 dotnet test
+```
+
+Pester checks the published DLL's export, output buffers, Win32 errors, and module
+pinning. Run these tests in a fresh PowerShell session because the DLL remains
+loaded until that process exits:
+
+```powershell
+dotnet publish
+$test = New-PesterContainer -Path Src/DSInternals.SidExtensionView.Native.Tests/Native.Tests.ps1 -Data @{
+    LibraryPath = (Resolve-Path 'Build/publish/DSInternals.SidExtensionView/release_win-x64/DSInternals.SidExtensionView.dll').Path
+}
+Invoke-Pester -Container $test -CI
 ```
 
 Run the Pester installation, repair, and removal tests in an elevated shell on
 a disposable Windows machine:
 
 ```powershell
-Install-Module Pester -MinimumVersion 5.9.0 -Scope CurrentUser
 $test = New-PesterContainer -Path Src/DSInternals.SidExtensionView.Installer.Tests/Installer.Tests.ps1 -Data @{
     MsiPath = (Resolve-Path 'Build/publish/DSInternals.SidExtensionView.Installer/debug/*-x64.msi').Path
     Architecture = 'x64'

@@ -1,8 +1,19 @@
 # yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
-# Installs the SDK, editor, and native build tools for this repository.
+# Installs the SDK, editor, native build tools, and test prerequisites.
 # From the repository root, run: winget configure .\.config\configuration.winget
 properties:
   resources:
+    - resource: PowerShellGet/PSModule
+      id: pester
+      directives:
+        description: Install Pester for the native DLL and installer tests
+        securityContext: elevated
+      settings:
+        Name: Pester
+        MinimumVersion: 5.9.0
+        Repository: PSGallery
+        InstallationPolicy: Trusted
+        Ensure: Present
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: visualStudioCode
       directives:
