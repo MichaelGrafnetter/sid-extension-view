@@ -24,12 +24,12 @@ properties:
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: dotnetSdk
       directives:
-        description: Install the .NET 10 SDK
+        description: Install the .NET 11 SDK
         securityContext: elevated
       settings:
-        id: Microsoft.DotNet.SDK.10
+        id: Microsoft.DotNet.SDK.11
         source: winget
-        version: 10.0.404
+        version: 11.0.100
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: visualStudio
       directives:
