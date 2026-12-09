@@ -78,6 +78,8 @@ jobs:
         run: >-
           sign code azure-key-vault
           "Build/publish/DSInternals.SidExtensionView.Installer/release/*.msi"
+          --description "DSInternals SID Extension View"
+          --description-url "${{ github.server_url }}/${{ github.repository }}"
           --azure-key-vault-url "$env:SIGNING_KEY_VAULT_URL"
           --azure-key-vault-certificate "$env:SIGNING_KEY_VAULT_CERTIFICATE"
           --azure-credential-type azure-cli
