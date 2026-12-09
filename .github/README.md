@@ -23,7 +23,7 @@ It does not change certificates, authentication, or trust decisions.
 Download the matching MSI from [Releases](https://github.com/MichaelGrafnetter/sid-extension-view/releases/latest)
 and double-click it.
 
-### Unattended installation
+### Unattended Installation
 
 ```cmd
 msiexec.exe /i "DSInternals-SidExtensionView-<version>-x64.msi" /qn /norestart
@@ -31,6 +31,20 @@ msiexec.exe /i "DSInternals-SidExtensionView-<version>-x64.msi" /qn /norestart
 
 Use `/qb` for a progress bar, or add `INSTALLROOT="D:\Applications\DSInternals SID Extension View"`
 to choose a different directory.
+
+### Uninstallation
+
+Uninstall it from **Settings** > **Apps** > **Installed apps**.
+
+![Windows Settings Installed apps page with the Uninstall option for DSInternals SID Extension View (x64)](assets/sid-extension-uninstall.png "Uninstalling DSInternals SID Extension View")
+
+### Unattended Uninstallation
+
+Run this command in Windows PowerShell 5.1 as administrator to uninstall all installed architectures and versions:
+
+```powershell
+Get-Package -Name 'DSInternals SID Extension View*' -ProviderName msi -AllVersions | Uninstall-Package
+```
 
 ## How it works
 
