@@ -1,6 +1,6 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <?if $(sys.BUILDARCH) = x86 ?>
-    <?define ProductCode = "{DB9EACA9-14AD-4752-AD0B-631F322D7A31}" ?>
+    <?define ProductCode = "{EA6B061B-D4BF-48C8-8707-86B95E74352E}" ?>
     <?define UpgradeCode = "AE3EC194-4A92-450E-A496-D4B1AD1DAAF3" ?>
     <?define ComponentCode = "BA341639-54D0-4E1F-A867-7A7808B3ACCA" ?>
     <?define NameComponentCode = "107C3D98-3781-423E-BF74-9675478F3DE7" ?>
@@ -8,7 +8,7 @@
     <?define SystemFolder = "SystemFolder" ?>
     <?define Bitness = "always32" ?>
   <?elseif $(sys.BUILDARCH) = arm64 ?>
-    <?define ProductCode = "{2EC51ECF-2F76-4754-8648-9D2FE044F752}" ?>
+    <?define ProductCode = "{848C09C2-B3D5-4801-867F-F6D71B9404A6}" ?>
     <?define UpgradeCode = "D78C553F-2669-43D8-A0EC-B7A6B99E2AE4" ?>
     <?define ComponentCode = "D4076153-01E6-497D-8EA0-C88604420552" ?>
     <?define NameComponentCode = "20E5F26F-68D5-487F-82D1-E51F8F904D28" ?>
@@ -16,7 +16,7 @@
     <?define SystemFolder = "System64Folder" ?>
     <?define Bitness = "always64" ?>
   <?else?>
-    <?define ProductCode = "{6C2EEDC7-9F43-4710-9343-24C5D6049BFD}" ?>
+    <?define ProductCode = "{A231C7F3-7848-4268-98C7-6FE89FC7628E}" ?>
     <?define UpgradeCode = "B04C5746-4D33-4EAB-BC1C-5AF94574AF2C" ?>
     <?define ComponentCode = "39381B1C-9C0B-4783-9D78-493AF3EFF286" ?>
     <?define NameComponentCode = "CBB3D2F8-FF53-452E-86DF-FC8F3F754856" ?>

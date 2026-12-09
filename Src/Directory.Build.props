@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- Keep the DLL, installer, and release filenames on one product version. -->
-    <Version>1.5.1</Version>
+    <Version>1.5.2</Version>
     <!-- Windows assembly and file versions use four numeric components. -->
     <AssemblyVersion>$(Version).0</AssemblyVersion>
     <FileVersion>$(Version).0</FileVersion>
