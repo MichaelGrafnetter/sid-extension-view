@@ -3,7 +3,7 @@
 [![Architecture](https://img.shields.io/badge/Architecture-x86%20%7C%20x64%20%7C%20ARM64-0071c5.svg?logo=cplusplus)](#installation)
 [![Downloads](https://img.shields.io/github/downloads/MichaelGrafnetter/sid-extension-view/total.svg?label=Downloads&logo=github)](https://github.com/MichaelGrafnetter/sid-extension-view/releases)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE.md)
-[![.NET SDK 10](https://img.shields.io/badge/SDK-10.0-007FFF.svg?logo=.net)](CONTRIBUTING.md)
+[![.NET SDK 11](https://img.shields.io/badge/SDK-11.0-007FFF.svg?logo=.net)](CONTRIBUTING.md)
 [![Build](https://github.com/MichaelGrafnetter/sid-extension-view/actions/workflows/autobuild.yml/badge.svg)](https://github.com/MichaelGrafnetter/sid-extension-view/actions/workflows/autobuild.yml)
 
 Windows certificates can contain an Active Directory security identifier (SID),

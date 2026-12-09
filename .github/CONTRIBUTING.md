@@ -4,12 +4,12 @@ Run the commands below from the repository root.
 
 ## Prerequisites
 
-Building requires the .NET 10 SDK. Publishing the
+Building requires the .NET 11 SDK. Publishing the
 [Native AOT DLL](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/#prerequisites)
 also requires the C++ linker and Windows SDK from Visual Studio Build Tools.
 
 ```powershell
-winget install --id Microsoft.DotNet.SDK.10
+winget install --id Microsoft.DotNet.SDK.11
 winget install --id Microsoft.VisualStudioCode
 winget install --id Microsoft.VisualStudio.BuildTools --override "--passive --wait --config `"$PWD\.vsconfig`" --includeRecommended"
 ```

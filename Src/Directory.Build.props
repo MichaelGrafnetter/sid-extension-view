@@ -34,10 +34,10 @@
     <BaseIntermediateOutputPath>$(ArtifactsPath)/obj/installer/</BaseIntermediateOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
-    <!-- Use the Windows APIs and Native AOT toolchain supplied by .NET 10. -->
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Use the Windows APIs and Native AOT toolchain supplied by .NET 11. -->
+    <TargetFramework>net11.0-windows</TargetFramework>
     <!-- Keep the language version consistent across IDE and command-line builds. -->
-    <LangVersion>14.0</LangVersion>
+    <LangVersion>15.0</LangVersion>
     <!-- Make nullability part of the decoder and interop method contracts. -->
     <Nullable>enable</Nullable>
     <!-- Avoid repeating the standard framework namespace imports in every file. -->
@@ -61,8 +61,6 @@
     <UseArtifactsOutput>true</UseArtifactsOutput>
   </PropertyGroup>
   <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
-    <!-- Use the Source Link release that supports SHA-256 Git commits, overriding the SDK's older tasks. -->
-    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="all" />
     <!-- Enforce source documentation at build time without adding a runtime dependency. -->
     <PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" />
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)stylecop.json" />

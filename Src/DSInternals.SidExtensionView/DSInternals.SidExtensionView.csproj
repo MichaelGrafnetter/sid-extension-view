@@ -18,8 +18,8 @@
     <CsWin32RunAsBuildTask>true</CsWin32RunAsBuildTask>
     <!-- SID syntax and formatter text are culture-independent, so culture data is unnecessary. -->
     <InvariantGlobalization>true</InvariantGlobalization>
-    <!-- Favor execution speed when the Native AOT compiler chooses between speed and size. -->
-    <OptimizationPreference>Speed</OptimizationPreference>
+    <!-- Favor a smaller DLL when the Native AOT compiler chooses between speed and size. -->
+    <OptimizationPreference>Size</OptimizationPreference>
     <!-- The callback reports Win32 errors; managed stack-trace metadata is not exposed to its caller. -->
     <StackTraceSupport>false</StackTraceSupport>
     <!-- Use framework resource identifiers instead of retaining localized exception-message text. -->
